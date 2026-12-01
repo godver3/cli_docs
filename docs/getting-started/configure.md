@@ -222,7 +222,7 @@ Its **Filter Out** list skips:
 | `WEB-DL`, `WEB.x264`/`WEB.H264`, `HDTV.x264`/`HDTV.XviD` *(debrid only, case-sensitive)* | Generic web/TV releases from **debrid only**, so those come from Usenet instead — remove this one if you don't use Usenet |
 
 !!! tip "Filters can target debrid, Usenet or both"
-    Each filter has a **source**: **Both**, **Debrid** or **Usenet**. Filters are regular expressions, so `(?i)` makes one case-insensitive and `\b` matches a word boundary.
+    Each filter has a **source**: **Both**, **NZB** (Usenet), **Debrid (all)**, or one debrid provider (e.g. **Real-Debrid only**). Filters are regular expressions, so `(?i)` makes one case-insensitive and `\b` matches a word boundary.
 
 Full reference for every version setting: [:octicons-arrow-right-24: Versions](../configuration/versions.md){ .md-button }
 

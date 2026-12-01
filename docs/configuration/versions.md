@@ -125,7 +125,9 @@ Use these to require or exclude specific words in torrent titles.
 
 **Patterns are regular expressions.** `(?i)` makes a pattern case-insensitive, `\b` matches a word boundary and `\.` matches a literal dot — e.g. `(?i)\bHDTS\b` or `\.CAM\.`.
 
-**Each filter has a source:** **Both** (default), **Debrid** or **Usenet**. A filter only applies to results of that type — for example, filter out generic `WEB-DL` releases for **Debrid** only so those come from Usenet, while still allowing them from Usenet.
+**Each filter has a source:** **Both** (default), **NZB** (Usenet), **Debrid (all)**, or one debrid provider (e.g. **Real-Debrid only**) when you have more than one. A filter only applies to results of that type — for example, filter out generic `WEB-DL` releases for **Debrid (all)** so those come from Usenet, while still allowing them from Usenet.
+
+A filter for **one debrid provider** doesn't drop the release: that provider is skipped for it, and the next provider in your list (Settings → Debrid) can still take it. The release is only dropped when every provider that takes new releases is ruled out — a streaming-only provider never takes them, so with one adding provider a *Real-Debrid only* filter works like *Debrid (all)*.
 
 See the [example 1080p version](../getting-started/configure.md#example-a-tuned-1080p-version) for a full, importable filter list.
 
