@@ -21,7 +21,8 @@ Plex, Jellyfin, Emby and Kodi all read the same files.
 
 **Snapshot Plex now** reads what Plex shows today for every episode of the TV library that holds your symlinks, and saves it as NFO files next to the episodes. That includes TheTVDB titles, descriptions and air dates, and anything you edited by hand. It also writes a `tvshow.nfo` with each show's IDs.
 
-- **Take it before 3 December.** After that date Plex may already show TMDB's details for shows it refreshed, so a new snapshot would save those instead
+- **Take it before 3 December.** After that date Plex may already show TMDB's details for shows it refreshed, so a new snapshot would save those instead. If you use Plex with Symlinked/Local and have no snapshot yet, Clyde shows a one-time pop-up that takes one with a click; it stops appearing after 3 December
+- **The show's Plex ordering is recorded** with each snapshot, so Clyde can put it back later
 - **Plex isn't changed**, and you don't need to turn NFO files on. The files wait until you switch Plex (or Jellyfin, Emby, Kodi) to an agent that reads NFO files
 - **Nothing of yours is replaced.** NFO files you made yourself, and the ones Clyde writes for an NFO mode below, are never overwritten by a snapshot
 - **Upgrades keep their NFO.** When an episode is upgraded, its snapshot NFO moves to the new file. Deleting an episode deletes its NFO
@@ -36,14 +37,18 @@ Pick one of three modes:
 | Mode | What it does |
 |---|---|
 | **Off** (default) | No NFO files; Plex shows its own details, exactly as before. Shows whose numbering differs from Plex's will show Plex's episode details from 3 December |
-| **Shows with a changed episode order** | NFO files only for shows you set to another order in **Show options** or **Manual Assign**, written as soon as you change it. Every other show looks exactly as Plex makes it |
-| **All shows** | Every show gets NFO files. Also fixes default-order shows that TMDB numbers differently (many anime) |
+| **Shows with a changed episode order** | NFO files only for shows you set to another order in **Show options** or **Manual Assign**, written as soon as you change it. Every other show is left to Plex, so from 3 December ongoing shows pick up TMDB's details for new episodes |
+| **All shows** | Every show gets NFO files. Shows on their default order keep your snapshot's files and their Plex episode ordering, so they look the same after 3 December; only episodes and shows added later get Clyde's files, in the order your library uses (TheTVDB for most). Shows with a changed episode order get Clyde's files in that order. Use this to keep TheTVDB's order everywhere |
 
 **Looks like Plex's own agent.** When Plex already numbers an episode the same way, Clyde writes a minimal NFO, so Plex still fills in its title, description, thumbnail and cast. Only episodes Plex would mix up get the right episode's details: title, description, air date, thumbnail, director, writers and guest stars. The show's title, artwork, cast and ratings stay Plex's.
 
 **What's written:** `tvshow.nfo` (IDs only) in each show folder and one `.nfo` per episode file, kept up to date as episodes are added, upgraded, removed or renumbered. Clyde marks the files it writes and only ever changes those; NFO files you made yourself are never changed or deleted.
 
 **Turning NFO files off** puts Plex's previous agent back and deletes only the NFO files Clyde wrote. If you took a snapshot, its NFO files come back in their place.
+
+**Two-part episodes** that aired on back-to-back days get their own title, not their neighbour's. **Check a show** flags these too.
+
+**Changing a show's episode order keeps its subtitles paired**: each episode's subtitles move and are renamed with it, and existing files are never overwritten. **Setting a show back to its default order** restores the Plex ordering recorded in your snapshot.
 
 ### Per show
 

@@ -21,6 +21,7 @@ These used to be under **Version Settings → Other Scraping Settings** and the 
 | Setting | Default | Description |
 |---|---|---|
 | **Uncached Content Handling** | `None` | Debrid only; no effect on usenet. `None`: only take the best cached result. `Hybrid`: take the best cached result, and the best uncached one if nothing is cached. `Full`: take the best result, cached or not. |
+| **Stalled Download Timeout Minutes** | `5` | Debrid only. How long a downloading torrent can go without its progress % changing before Clyde removes it from your debrid service and tries the next result. Raise it if you use `Full` or `Hybrid` and big uncached downloads get dropped while still moving. Minimum `5`. |
 | **Accept Uncached Within Hours** | `0` | Accept uncached releases for items released within the last X hours, whatever the setting above. `0` turns it off. |
 | **Filter Trash Releases** | On | Drop releases the parser marks as trash (typically low-quality or badly named) |
 | **Minimum Scrape Score** | `0.0` | Results scoring below this are dropped. Scores come from the version's weights. `0.0` accepts any score. |

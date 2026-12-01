@@ -5,7 +5,7 @@ icon: material/folder-cog
 
 # Library & Files
 
-**Settings → Library & Files** controls deleting from the library, symlink naming, post-processing scripts and file names.
+**Settings → Library & Files** controls deleting from the library, symlink naming, post-processing scripts, the repair window and file names.
 
 
 ![Library & Files settings page](../assets/screenshots/configuration/library-files-overview.png)
@@ -78,6 +78,30 @@ Run your own script after an item is collected.
 | **Enable Custom Script** | Off | Run the script during post-processing |
 | **Custom Script Path** | — | Absolute path to the script |
 | **Custom Script Arguments** | `{title} {imdb_id}` | Arguments passed to the script. Variables: `{title}`, `{year}`, `{type}`, `{imdb_id}`, `{location_on_disk}`, `{original_path_for_symlink}`, `{state}`, `{version}` |
+
+---
+
+## Repairs
+
+Choose when automatic repairs run, so they stay out of your streaming hours. Works with the built-in mount and cli_mount. Added in 0.9.5.
+
+| Setting | Default | Description |
+|---|---|---|
+| **Repair Window Start** | — | Daily start time (HH:MM) for automatic usenet and debrid repairs |
+| **Repair Window End** | — | Daily end time (HH:MM). An end before the start spans midnight (e.g. `22:00` to `06:00`) |
+
+Leave both blank and repairs run at any hour, as before.
+
+The window uses the timezone shown on the home screen. To change it, set **Timezone Override** under [Performance & Logging → System & Logging](performance-logging.md#system-logging).
+
+**What a window does:**
+
+- **The nightly scan works through your whole library a bit each night.** Inside the window, Clyde re-checks your mount files one at a time: files never checked first, then the ones checked longest ago. Broken files go to the usual repair system. When the window closes it stops, and the next night it carries on from the same spot.
+- **It replaces two Automation tasks.** Setting a window switches off **Scheduled repair scan** and **Repair broken debrid files** on the [Automation](../features/automation.md) page. Clearing the window switches them back to how they were.
+- **Some repairs still run any time:** repairs you start yourself from the Debrid Manager, and usenet files that break while someone is watching them. Broken debrid files wait for the window.
+- An automatic repair that comes due during the day waits for the window instead of being skipped.
+
+The line under the two times sums up the last night's scan, and says when the next window will be skipped. The full history, and the **Pause** and **Skip** buttons, are in the Debrid Manager: see [Nightly Repair Scan](../features/debrid-manager.md#nightly-repair-scan).
 
 ---
 

@@ -14,7 +14,7 @@ icon: material/speedometer
 | Setting | Default | Description |
 |---|---|---|
 | **Logging Level** | `DEBUG` | Detail level for the console and log files |
-| **Timezone Override** | — | Use this timezone instead of the system's (e.g. `America/New_York`) |
+| **Timezone Override** | — | Use this timezone instead of the system's (e.g. `America/New_York`). The home screen clock and the [repair window](library-files.md#repairs) use it. With no override, Clyde uses the container's `TZ` setting, then the system timezone |
 | **Enable Tracemalloc** | Off | Track memory use per task with Python's tracemalloc. Adds overhead; for chasing memory leaks only. |
 | **Tracemalloc Sample Rate** | `100` | Sample 1 in this many tasks. Lower gives more data and more overhead. |
 | **Check For Updates** | On | Check for new versions and show an indicator in the header |

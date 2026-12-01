@@ -39,7 +39,13 @@ Clyde is a full media automation suite. Here's everything it can do.
   Automatically label Plex items by content source or requester.
 
 - ## :material-movie-filter:{ .lg .middle } [Plex Preset Collections](plex-preset-collections.md)
-  Kometa-style collections from your library: Christmas, Blockbusters, decades, award winners, studios.
+  Kometa-style collections from your library: Christmas, Blockbusters, decades, award winners, studios. Can rotate onto Plex Home.
+
+- ## :material-drama-masks:{ .lg .middle } [Curtain Call](curtain-call.md)
+  Retire titles nobody watches: Leaving Soon first, then delete after a grace period. Plus Box Office watch stats.
+
+- ## :material-star-shooting:{ .lg .middle } [Clyde Recommends](clyde-recommends.md)
+  A private row per person of unwatched titles from your library, picked from their watch history.
 
 - ## :material-file-document-outline:{ .lg .middle } [NFO Files](nfo-files.md)
   Keep Plex on Clyde's episode numbering after Plex drops TheTVDB, and snapshot Plex's current details.
