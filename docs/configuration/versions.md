@@ -143,10 +143,30 @@ A tested starting list. Add each line as its own **Filter Out** entry (source **
 | `\bAV1\b` | AV1 encodes, which many devices can't direct-play |
 | `DoVi` | Dolby Vision, if your players can't show it (wrong colours) |
 | `й` · `я` · `д` · `г` · `ё` · `ж` · `ф` · `Ц` | Releases with Russian (Cyrillic) names |
-| `(?-i:WEB-DL|WEB\.(?:x264|H264)|HDTV\.(?:x264|XviD))` — source **Debrid** | Generic web/TV releases from debrid only, so those come from Usenet. Skip this one if you don't use Usenet |
+| `(?-i:WEB-DL|WEB\.(?:x264|H264))|WEBRip|BDRip|HDRip|DVDRip|HDTV\.(?:x264|XviD)|BluRay\.x264|p\.BluRay\.DTS` — source **Real-Debrid only** | Names Real-Debrid refuses. See [below](#real-debrids-filename-filter) |
 
 !!! warning "Type each backslash once"
     Enter `\.CAM\.`, not `\\.CAM\\.`. A doubled backslash matches a literal `\` character, so the filter silently never fires — a version with `\\bHDTS\\b` lets every HDTS release through.
+
+### Real-Debrid's filename filter
+
+Real-Debrid refuses to add a torrent, or to give a download link for a file, when the name contains certain release tags. It answers with an `infringing_file` error. The rules last changed on **14 October 2026** ([Debrid Media Manager's tested list](https://www.patreon.com/debridmediamanager/posts/complete-list-of-158388927)):
+
+| Refused | Case |
+|---|---|
+| `WEB-DL`, `WEB.x264`, `WEB.H264` | Only written exactly like that. `web-dl`, `WEB.h264` and `WEB.X264` go through |
+| `WEBRip`, `BDRip`, `HDRip`, `DVDRip`, `HDTV.x264`, `HDTV.XviD`, `BluRay.x264` | Any case |
+| `BluRay.DTS` right after a resolution, like `1080p.BluRay.DTS` | Any case. `2002.BluRay.DTS-HD` and `REMUX.BluRay.DTS` go through |
+
+The separator has to match too, so `WEB.DL`, `WEB-Rip`, `BluRay-x264` and `HDTV x264` all go through.
+
+To keep those names away from Real-Debrid but still get them from Usenet or another debrid provider, add this as one **Filter Out** entry with source **Real-Debrid only**:
+
+```
+(?-i:WEB-DL|WEB\.(?:x264|H264))|WEBRip|BDRip|HDRip|DVDRip|HDTV\.(?:x264|XviD)|BluRay\.x264|p\.BluRay\.DTS
+```
+
+Clyde matches filters case-insensitively, so `(?-i:...)` keeps only the three WEB tags case-sensitive. If you used the older pattern `(?-i:WEB-DL|WEB\.(?:x264|H264)|HDTV\.(?:x264|XviD))`, replace it with this one.
 
 The built-in versions (**Add default versions**) start with the 3D and cam/telesync filters already in their Filter Out list; like any filter, you can edit or remove them.
 

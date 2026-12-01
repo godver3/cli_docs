@@ -3,7 +3,7 @@
     "1080p (example)": {
       "enable_hdr": false,
       "max_resolution": "1080p",
-      "resolution_wanted": "<=",
+      "resolution_wanted": "==",
       "resolution_weight": 1,
       "hdr_weight": 0,
       "similarity_weight": 1,
@@ -13,7 +13,12 @@
       "bitrate_weight": 5,
       "year_match_weight": 3,
       "preferred_filter_in": [],
-      "preferred_filter_out": [],
+      "preferred_filter_out": [
+        [
+          "(?i)audio.?description",
+          500
+        ]
+      ],
       "filter_in": [],
       "filter_out": [
         {
@@ -50,10 +55,6 @@
         },
         {
           "pattern": "Telesync",
-          "source": "both"
-        },
-        {
-          "pattern": "\\b(?:3D[ ._-]*(?:H?SBS|H?OU|TAB|FULL|HALF|BluRay|BDRip|WEB|MVC|\\d{3,4}p)|H-?SBS|Half[ ._-]?(?:SBS|OU)|Full[ ._-]?(?:SBS|OU)|AI3D|MVC)\\b",
           "source": "both"
         },
         {
@@ -109,11 +110,15 @@
           "source": "both"
         },
         {
-          "pattern": "(?-i:WEB-DL|WEB\\.(?:x264|H264)|HDTV\\.(?:x264|XviD))",
-          "source": "debrid"
+          "pattern": "(?-i:WEB-DL|WEB\\.(?:x264|H264))|WEBRip|BDRip|HDRip|DVDRip|HDTV\\.(?:x264|XviD)|BluRay\\.x264|p\\.BluRay\\.DTS",
+          "source": "debrid:realdebrid"
         },
         {
           "pattern": "(?i).*\\bTS\\b$",
+          "source": "both"
+        },
+        {
+          "pattern": "\\b(?:3D[ ._-]*(?:H?SBS|H?OU|TAB|FULL|HALF|BluRay|BDRip|WEB|MVC|\\d{3,4}p)|H-?SBS|Half[ ._-]?(?:SBS|OU)|Full[ ._-]?(?:SBS|OU)|AI3D|MVC)\\b",
           "source": "both"
         }
       ],
@@ -132,7 +137,8 @@
       "use_alternative_titles": false,
       "foreign_language_penalty": 100,
       "fallback_at_scrape_time": false,
-      "fallback_after_attempts": 0
+      "fallback_after_attempts": 0,
+      "audio_description_penalty": 10000
     }
   }
 }
