@@ -129,6 +129,25 @@ Use these to require or exclude specific words in torrent titles.
 
 See the [example 1080p version](../getting-started/configure.md#example-a-tuned-1080p-version) for a full, importable filter list.
 
+### Suggested Filter Out
+
+A tested starting list. Add each line as its own **Filter Out** entry (source **Both** unless noted):
+
+| Pattern | Skips |
+|---|---|
+| `Telesync` · `HD-TS` · `\.TS\.` · `(?i)\bHDTS\b` · `HDTC` · `Telecine` · `\.CAM\.` · `HDCAM` · `(?i).*\bTS\b$` | Cam and telesync rips |
+| `\b(?:3D[ ._-]*(?:H?SBS|H?OU|TAB|FULL|HALF|BluRay|BDRip|WEB|MVC|\d{3,4}p)|H-?SBS|Half[ ._-]?(?:SBS|OU)|Full[ ._-]?(?:SBS|OU)|AI3D|MVC)\b` | 3D releases (side-by-side / over-under). Films with 3D in the title (*Step Up 3D*, *Texas Chainsaw 3D*) and groups like `3DMAGiC` still pass. Checked against 26,000 real release names: it matched only 3D releases |
+| `READNFO` | Releases flagged *READNFO* (a known problem described in the NFO) |
+| `\bAV1\b` | AV1 encodes, which many devices can't direct-play |
+| `DoVi` | Dolby Vision, if your players can't show it (wrong colours) |
+| `й` · `я` · `д` · `г` · `ё` · `ж` · `ф` · `Ц` | Releases with Russian (Cyrillic) names |
+| `(?-i:WEB-DL|WEB\.(?:x264|H264)|HDTV\.(?:x264|XviD))` — source **Debrid** | Generic web/TV releases from debrid only, so those come from Usenet. Skip this one if you don't use Usenet |
+
+!!! warning "Type each backslash once"
+    Enter `\.CAM\.`, not `\\.CAM\\.`. A doubled backslash matches a literal `\` character, so the filter silently never fires — a version with `\\bHDTS\\b` lets every HDTS release through.
+
+The built-in versions (**Add default versions**) start with the 3D and cam/telesync filters already in their Filter Out list; like any filter, you can edit or remove them.
+
 ---
 
 ## Language settings

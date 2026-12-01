@@ -53,7 +53,7 @@
           "source": "both"
         },
         {
-          "pattern": "\\.3D\\.",
+          "pattern": "\\b(?:3D[ ._-]*(?:H?SBS|H?OU|TAB|FULL|HALF|BluRay|BDRip|WEB|MVC|\\d{3,4}p)|H-?SBS|Half[ ._-]?(?:SBS|OU)|Full[ ._-]?(?:SBS|OU)|AI3D|MVC)\\b",
           "source": "both"
         },
         {

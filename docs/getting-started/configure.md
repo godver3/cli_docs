@@ -213,7 +213,7 @@ Its **Filter Out** list skips:
 |---|---|
 | `й`, `я`, `д`, `г`, `ё`, `ж`, `ф`, `Ц` | Releases with Cyrillic (Russian-titled) names |
 | `Telesync`, `HD-TS`, `.TS.`, `HDTS`, `HDTC`, `Telecine`, `.CAM.`, `HDCAM`, `TS` at the end | Cam and telesync rips |
-| `.3D.` | 3D releases |
+| `3D` tags (`3D FULL-SBS`, `Half-SBS`, `Half-OU`, `MVC`, `AI3D`) | 3D releases (side-by-side / over-under), which look squashed on a normal screen. It doesn't block films with 3D in the title, like *Step Up 3D* — the full pattern is in [Suggested Filter Out](../configuration/versions.md#suggested-filter-out) |
 | `READNFO` | Releases flagged *READNFO* — usually a known problem described in the NFO |
 | `HINDI`, `bilibili` | Hindi dubs and Bilibili web rips |
 | `DoVi` | Dolby Vision releases, which can show wrong colours on players without Dolby Vision support |
