@@ -76,19 +76,20 @@ Nothing is downloaded to your server — [cli_mount](../integrations/cli_mount.m
 
 ### 2. Media server
 
-Clyde works with Plex, Jellyfin, or Emby. You need one installed and accessible on your network.
+Clyde works with Plex, Jellyfin, Emby or Silo. You need one installed and accessible on your network.
 
 | Media server | Notes |
 |---|---|
 | [Plex](https://www.plex.tv) | Most features supported. Plex Pass not required. |
 | [Jellyfin](https://jellyfin.org) | Free and open source. |
 | [Emby](https://emby.media) | Supported via Jellyfin-compatible mode. |
+| [Silo](https://github.com/Silo-Server/silo-server) | Connected with its URL and admin API key. Clyde Recommends isn't available on Silo. |
 
 !!! info "File management modes"
     Clyde has two file management modes that affect which media servers are supported:
 
     - **Direct Mount** (called Plex mode before 0.8.7) — your media server (Plex, Silo, Jellyfin or Emby) reads the mount directly, and Clyde tracks your library through its API.
-    - **Symlink mode** — creates symlinks on disk. Works with Plex, Jellyfin, and Emby.
+    - **Symlink mode** — creates symlinks on disk. Works with Plex, Jellyfin, Emby and Silo.
 
 You don't need to configure any libraries yet — that happens after the mount is set up. See the integration guides for setup instructions: [Plex](../integrations/plex.md) · [Jellyfin](../integrations/jellyfin.md)
 
