@@ -41,7 +41,7 @@ Saving starts a sync straight away, so the collections appear in Plex within a m
 | Valentine's Day | Valentine's Day Movies | TMDB keyword `valentine's day` |
 | New Year's Eve | New Year's Eve Movies | TMDB keyword `new year's eve` |
 
-Seasonal collections are visible all year.
+Seasonal collections are visible all year. With [Home screen rotation](#home-screen-rotation) on, they're also put on Plex Home while in season.
 
 ### Charts
 
@@ -98,6 +98,29 @@ If a list can't be fetched (TMDB or Wikidata down, no TMDB key), that preset is 
 
 - **Switching a preset off** deletes the collection Clyde made for it. The same happens when a collection drops below **Minimum titles**.
 - **A collection that already existed** with the same name (one you made yourself, or one from Kometa) is taken over **add-only**: Clyde adds matching titles to it but never removes anything from it, and never deletes it. When you switch that preset off, Clyde just stops managing it.
+
+---
+
+## Home screen rotation
+
+Shows a few of Clyde's preset collections on the Plex Home screen and the Recommended tab, and swaps them on a schedule. Added in 0.9.8.
+
+Turn it on with **Rotate preset collections on the Plex Home screen**, in the same Preset collections section. It's off by default.
+
+| Setting | Default | Description |
+|---|---|---|
+| **Rotate preset collections on the Plex Home screen** | Off | Turns rotation on |
+| **Owner's Home** / **Shared users' Home** / **Library Recommended** | All ticked | Where the rotated collections are shown: your own Home, the Home of the people you share with, and each library's Recommended tab |
+| **Collections shown at a time** | `3` | How many preset collections each library shows (1 to 6) |
+| **Swap them every** | `7` days | How often the next set is picked (1, 2, 3, 7, 14 or 30 days) |
+
+- **Seasonal presets go first while in season**: Valentine's Day 1–14 February, Halloween all October, Thanksgiving 15–30 November, Christmas 1–26 December, New Year's Eve 27 December – 2 January. Outside those dates they're left out of the rotation (the collections themselves stay visible in the library all year).
+- **Only collections Clyde made are rotated.** Collections you made yourself, ones Clyde only adds titles to (add-only), and any collection you promoted to Home yourself are never touched.
+- **Switching rotation off** puts back everything Clyde promoted.
+
+The status line next to **Run Now** lists what's on Home now and the date of the next swap.
+
+Rotation runs inside the daily **Preset collections** task, and when you save or click **Run Now**. For a personal row per user, see [Clyde Recommends](clyde-recommends.md).
 
 ---
 

@@ -85,6 +85,8 @@ Automatically backs up your debrid torrent library on a rotating schedule.
 
 Retention hours are configurable per slot. Click **Run Now** to trigger an immediate backup. Click **Restore** on any slot to re-add missing torrents — additive only, won't remove existing ones.
 
+You can also restore a backup file to a different provider: pick the target provider and the backup file, and use **Dry Run** first to see what would be added. **Cached torrents only** skips torrents the provider doesn't have cached, so nothing starts downloading. Debrid-Link can't check its cache without adding a torrent, so each one is added, and removed again straight away if it isn't ready; the result shows how many weren't cached (0.9.8).
+
 An activity log on the right shows recent backup events.
 
 ### Debrid Cleanup
@@ -150,10 +152,10 @@ Live account statistics from your debrid provider.
 
 ## Health & Repair
 
-!!! info "Requires cli_mount"
-    Shown when cli_mount is set up under **Settings → Required Settings → Usenet Mount**.
+!!! info "Requires cli_mount or the built-in mount"
+    Shown when cli_mount is set up under **Settings → Required Settings → Usenet Mount**, or when you use the [built-in mount](../integrations/builtin-mount.md) for debrid only (usenet off).
 
-Health checks and repair for **debrid** torrents served through cli_mount.
+Health checks and repair for **debrid** torrents served through the mount.
 
 | Part | What it does |
 |---|---|
@@ -166,7 +168,7 @@ Health checks and repair for **debrid** torrents served through cli_mount.
 A torrent missing its provider link is re-inserted. Otherwise only the item whose file is broken goes back to Wanted, and the torrent is deleted only when nothing else (such as the rest of a season pack) still uses it.
 
 !!! info "Scheduled task"
-    **Repair broken debrid files** runs every 6 hours. Change it on the [Automation](automation.md) page (Usenet & Mount group).
+    **Repair broken debrid files** runs every 6 hours. Change it on the [Automation](automation.md) page (Usenet & Mount group). With a [repair window](../configuration/library-files.md#repairs) set, the nightly scan replaces it and broken debrid files wait for the window; see [Nightly Repair Scan](#nightly-repair-scan).
 
 ---
 
@@ -201,11 +203,36 @@ Click **View Broken** to expand a list of all broken entries, showing title and 
 | **Fix Broken** | Run the repair engine immediately |
 
 !!! info "Scheduled tasks"
-    Everyday repairs happen within about 5 minutes through **Watch usenet downloads**. **Scheduled repair scan** re-checks every file once a month to catch articles that have expired since. Both are on the [Automation](automation.md) page (Usenet & Mount group) and on by default.
+    Everyday repairs happen within about 5 minutes through **Watch usenet downloads**. **Scheduled repair scan** re-checks every file once a month to catch articles that have expired since. Both are on the [Automation](automation.md) page (Usenet & Mount group) and on by default. With a [repair window](../configuration/library-files.md#repairs) set, the [nightly scan](#nightly-repair-scan) replaces the monthly scan.
 
 ### Repair Activity Log
 
 A chronological log of all repair attempts. Filter by outcome using the dropdown. Loads more entries with the **Load More** button.
+
+---
+
+## Nightly Repair Scan
+
+When a [repair window](../configuration/library-files.md#repairs) is set, the **cli_mount** (usenet) and **Health & Repair** (debrid) tabs show a **Nightly Repair Scan** section. On the usenet tab it sits above In-Flight Repairs; on the debrid tab, above the Repair Activity Log. Added in 0.9.6.
+
+| Part | What it shows |
+|---|---|
+| **Window** | Your repair window, and whether a scan is running now |
+| **Library coverage** | How much of the library the scan has checked so far, and the date of the oldest check |
+| **History** | One row per night: start and end, files checked, how many were broken, how many are left, and how it ended (window closed, whole library checked, paused, skipped, stopped, or error) |
+
+### Pause or skip a night
+
+| Button | What it does |
+|---|---|
+| **Pause tonight** | Stops the scan after the file it's on. Nothing else in Clyde is paused |
+| **Resume** | Carries on from the same spot while the window is still open. If the window ends while paused, the scan simply continues the next night |
+| **Skip tonight** / **Skip next window** | Skips that one night. Before the window opens you can undo it. The next night runs as usual |
+
+A pause or skip survives a Clyde restart. The buttons act on the window shown on the page: if the window changed since you opened it, Clyde asks you to refresh instead of skipping the wrong night.
+
+!!! note "cli_mount's own repair page"
+    cli_mount's repair page only lists full scans, so the nightly checks never appear there. This section is where to look. It works the same for the built-in mount and cli_mount.
 
 ---
 

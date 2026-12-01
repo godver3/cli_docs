@@ -125,9 +125,50 @@ Use these to require or exclude specific words in torrent titles.
 
 **Patterns are regular expressions.** `(?i)` makes a pattern case-insensitive, `\b` matches a word boundary and `\.` matches a literal dot — e.g. `(?i)\bHDTS\b` or `\.CAM\.`.
 
-**Each filter has a source:** **Both** (default), **Debrid** or **Usenet**. A filter only applies to results of that type — for example, filter out generic `WEB-DL` releases for **Debrid** only so those come from Usenet, while still allowing them from Usenet.
+**Each filter has a source:** **Both** (default), **NZB** (Usenet), **Debrid (all)**, or one debrid provider (e.g. **Real-Debrid only**) when you have more than one. A filter only applies to results of that type — for example, filter out generic `WEB-DL` releases for **Debrid (all)** so those come from Usenet, while still allowing them from Usenet.
+
+A filter for **one debrid provider** doesn't drop the release: that provider is skipped for it, and the next provider in your list (Settings → Debrid) can still take it. The release is only dropped when every provider that takes new releases is ruled out — a streaming-only provider never takes them, so with one adding provider a *Real-Debrid only* filter works like *Debrid (all)*.
 
 See the [example 1080p version](../getting-started/configure.md#example-a-tuned-1080p-version) for a full, importable filter list.
+
+### Suggested Filter Out
+
+A tested starting list. Add each line as its own **Filter Out** entry (source **Both** unless noted):
+
+| Pattern | Skips |
+|---|---|
+| `Telesync` · `HD-TS` · `\.TS\.` · `(?i)\bHDTS\b` · `HDTC` · `Telecine` · `\.CAM\.` · `HDCAM` · `(?i).*\bTS\b$` | Cam and telesync rips |
+| `\b(?:3D[ ._-]*(?:H?SBS|H?OU|TAB|FULL|HALF|BluRay|BDRip|WEB|MVC|\d{3,4}p)|H-?SBS|Half[ ._-]?(?:SBS|OU)|Full[ ._-]?(?:SBS|OU)|AI3D|MVC)\b` | 3D releases (side-by-side / over-under). Films with 3D in the title (*Step Up 3D*, *Texas Chainsaw 3D*) and groups like `3DMAGiC` still pass. Checked against 26,000 real release names: it matched only 3D releases |
+| `READNFO` | Releases flagged *READNFO* (a known problem described in the NFO) |
+| `\bAV1\b` | AV1 encodes, which many devices can't direct-play |
+| `DoVi` | Dolby Vision, if your players can't show it (wrong colours) |
+| `й` · `я` · `д` · `г` · `ё` · `ж` · `ф` · `Ц` | Releases with Russian (Cyrillic) names |
+| `(?-i:WEB-DL|WEB\.(?:x264|H264))|WEBRip|BDRip|HDRip|DVDRip|HDTV\.(?:x264|XviD)|BluRay\.x264|p\.BluRay\.DTS` — source **Real-Debrid only** | Names Real-Debrid refuses. See [below](#real-debrids-filename-filter) |
+
+!!! warning "Type each backslash once"
+    Enter `\.CAM\.`, not `\\.CAM\\.`. A doubled backslash matches a literal `\` character, so the filter silently never fires — a version with `\\bHDTS\\b` lets every HDTS release through.
+
+### Real-Debrid's filename filter
+
+Real-Debrid refuses to add a torrent, or to give a download link for a file, when the name contains certain release tags. It answers with an `infringing_file` error. The rules last changed on **14 October 2026** ([Debrid Media Manager's tested list](https://www.patreon.com/debridmediamanager/posts/complete-list-of-158388927)):
+
+| Refused | Case |
+|---|---|
+| `WEB-DL`, `WEB.x264`, `WEB.H264` | Only written exactly like that. `web-dl`, `WEB.h264` and `WEB.X264` go through |
+| `WEBRip`, `BDRip`, `HDRip`, `DVDRip`, `HDTV.x264`, `HDTV.XviD`, `BluRay.x264` | Any case |
+| `BluRay.DTS` right after a resolution, like `1080p.BluRay.DTS` | Any case. `2002.BluRay.DTS-HD` and `REMUX.BluRay.DTS` go through |
+
+The separator has to match too, so `WEB.DL`, `WEB-Rip`, `BluRay-x264` and `HDTV x264` all go through.
+
+To keep those names away from Real-Debrid but still get them from Usenet or another debrid provider, add this as one **Filter Out** entry with source **Real-Debrid only**:
+
+```
+(?-i:WEB-DL|WEB\.(?:x264|H264))|WEBRip|BDRip|HDRip|DVDRip|HDTV\.(?:x264|XviD)|BluRay\.x264|p\.BluRay\.DTS
+```
+
+Clyde matches filters case-insensitively, so `(?-i:...)` keeps only the three WEB tags case-sensitive. If you used the older pattern `(?-i:WEB-DL|WEB\.(?:x264|H264)|HDTV\.(?:x264|XviD))`, replace it with this one.
+
+The built-in versions (**Add default versions**) start with the 3D and cam/telesync filters already in their Filter Out list; like any filter, you can edit or remove them.
 
 ---
 

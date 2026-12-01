@@ -5,7 +5,7 @@ icon: material/plex
 
 # Media Server
 
-**Settings → Media Server** holds the extras Clyde can manage in Plex: collection posters and movie box sets, poster overlays, and replacing items people report through Plex.
+**Settings → Media Server** holds the extras Clyde can manage in your media server: collection posters, movie box sets and preset collections, Clyde Recommends, poster overlays, and replacing items people report through Plex.
 
 Your Plex or Jellyfin/Emby connection itself is under [Required Settings → File Management](required.md).
 
@@ -48,6 +48,16 @@ Finds which TMDB franchise each of your movies belongs to, creates matching Plex
 | **Collection name pattern** | `{title} Collection` | `{title}` is the franchise name. E.g. `{title} Box Set`, `{title} Saga` |
 | **Minimum owned movies to create/keep a box set** | `2` | Box sets below this aren't created, and existing ones are removed |
 | **Collection sort order** | Release date | How movies are ordered inside the collection |
+
+### Preset collections
+
+Ready-made collections such as Christmas Movies and Oscar winners, and the option to rotate them onto Plex Home. See [Plex Preset Collections](../features/plex-preset-collections.md).
+
+---
+
+## Clyde Recommends
+
+A private row per person of up to 20 unwatched titles from your library, picked from their watch history: a Plex collection on the Recommended tab, or a playlist on Jellyfin and Emby. Off by default. Hidden on Silo. See [Clyde Recommends](../features/clyde-recommends.md) for the settings and how privacy works on Plex.
 
 ---
 

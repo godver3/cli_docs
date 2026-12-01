@@ -200,12 +200,13 @@ What it does:
 
 | Setting | Value | Why |
 |---|---|---|
-| **Max Resolution** / **Resolution Wanted** | `1080p` / `<=` | 1080p, falling back to lower resolutions rather than finding nothing |
+| **Max Resolution** / **Resolution Wanted** | `1080p` / `==` | 1080p only. Set a **Fallback Version** (e.g. a 720p one) if you'd rather get a lower resolution than nothing |
 | **Min Size** | `0.4` GB | Skips tiny, heavily compressed encodes |
 | **Min / Max Bitrate** | `3` / `18` Mbps | Skips low-quality encodes and huge remuxes |
 | **Bitrate Weight** | `5` | Strongly prefers higher bitrate (better quality) within those limits |
 | **Similarity Threshold** | `0.75` | How closely a release name must match the title |
 | **Language Code** / **Foreign Language Penalty** | `en` / `100` | Pushes releases tagged with another audio language (e.g. `GERMAN`) down the list |
+| **Preferred Filter Out** | `(?i)audio.?description` = `500` | Pushes releases with an audio-description track (a narrator describing the picture) down the list |
 
 Its **Filter Out** list skips:
 
@@ -213,16 +214,16 @@ Its **Filter Out** list skips:
 |---|---|
 | `й`, `я`, `д`, `г`, `ё`, `ж`, `ф`, `Ц` | Releases with Cyrillic (Russian-titled) names |
 | `Telesync`, `HD-TS`, `.TS.`, `HDTS`, `HDTC`, `Telecine`, `.CAM.`, `HDCAM`, `TS` at the end | Cam and telesync rips |
-| `.3D.` | 3D releases |
+| `3D` tags (`3D FULL-SBS`, `Half-SBS`, `Half-OU`, `MVC`, `AI3D`) | 3D releases (side-by-side / over-under), which look squashed on a normal screen. It doesn't block films with 3D in the title, like *Step Up 3D* — the full pattern is in [Suggested Filter Out](../configuration/versions.md#suggested-filter-out) |
 | `READNFO` | Releases flagged *READNFO* — usually a known problem described in the NFO |
 | `HINDI`, `bilibili` | Hindi dubs and Bilibili web rips |
 | `DoVi` | Dolby Vision releases, which can show wrong colours on players without Dolby Vision support |
 | `AV1` | AV1 encodes, which many devices can't direct-play |
 | `dem3nt3` | One specific release group — a personal preference, remove it if you like |
-| `WEB-DL`, `WEB.x264`/`WEB.H264`, `HDTV.x264`/`HDTV.XviD` *(debrid only, case-sensitive)* | Generic web/TV releases from **debrid only**, so those come from Usenet instead — remove this one if you don't use Usenet |
+| `WEB-DL`, `WEB.x264`, `WEB.H264` *(exact case)*, plus `WEBRip`, `BDRip`, `HDRip`, `DVDRip`, `HDTV.x264`, `HDTV.XviD`, `BluRay.x264`, `1080p.BluRay.DTS` *(any case)* — **Real-Debrid only** | Names Real-Debrid refuses as infringing, so Clyde doesn't send them to RD and gets them from Usenet or another provider instead. See [Real-Debrid's filename filter](../configuration/versions.md#real-debrids-filename-filter) |
 
 !!! tip "Filters can target debrid, Usenet or both"
-    Each filter has a **source**: **Both**, **Debrid** or **Usenet**. Filters are regular expressions, so `(?i)` makes one case-insensitive and `\b` matches a word boundary.
+    Each filter has a **source**: **Both**, **NZB** (Usenet), **Debrid (all)**, or one debrid provider (e.g. **Real-Debrid only**). Filters are regular expressions, so `(?i)` makes one case-insensitive and `\b` matches a word boundary.
 
 Full reference for every version setting: [:octicons-arrow-right-24: Versions](../configuration/versions.md){ .md-button }
 

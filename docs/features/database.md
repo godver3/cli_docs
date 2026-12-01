@@ -66,6 +66,8 @@ Click **Select Columns to Display** to open the column manager:
 
 Every column of the items table can be shown, plus **size** (in GB). **Reset Cols** restores the default column widths.
 
+For shows, **episode_order** is the episode order Clyde uses for the show, and **plex_ordering** is its ordering in Plex when the last [NFO snapshot](nfo-files.md#save-plexs-current-episode-details-snapshot) was taken. Both can be shown and filtered on.
+
 ---
 
 ## Per-item actions
