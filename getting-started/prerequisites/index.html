@@ -3875,7 +3875,7 @@
 <p><strong>Save your provider login and indexer API key.</strong></p>
 <hr>
 <h3 id="2-media-server">2. Media server<a class="headerlink" href="#2-media-server" title="Permanent link">¶</a></h3>
-<p>Clyde works with Plex, Jellyfin, or Emby. You need one installed and accessible on your network.</p>
+<p>Clyde works with Plex, Jellyfin, Emby or Silo. You need one installed and accessible on your network.</p>
 <table>
 <thead>
 <tr>
@@ -3896,6 +3896,10 @@
 <td><a href="https://emby.media" target="_blank" rel="noopener">Emby</a></td>
 <td>Supported via Jellyfin-compatible mode.</td>
 </tr>
+<tr>
+<td><a href="https://github.com/Silo-Server/silo-server" target="_blank" rel="noopener">Silo</a></td>
+<td>Connected with its URL and admin API key. Clyde Recommends isn't available on Silo.</td>
+</tr>
 </tbody>
 </table>
 <div class="admonition info">
@@ -3903,7 +3907,7 @@
 <p>Clyde has two file management modes that affect which media servers are supported:</p>
 <ul>
 <li><strong>Direct Mount</strong> (called Plex mode before 0.8.7) — your media server (Plex, Silo, Jellyfin or Emby) reads the mount directly, and Clyde tracks your library through its API.</li>
-<li><strong>Symlink mode</strong> — creates symlinks on disk. Works with Plex, Jellyfin, and Emby.</li>
+<li><strong>Symlink mode</strong> — creates symlinks on disk. Works with Plex, Jellyfin, Emby and Silo.</li>
 </ul>
 </div>
 <p>You don't need to configure any libraries yet — that happens after the mount is set up. See the integration guides for setup instructions: <a href="../../integrations/plex/">Plex</a> · <a href="../../integrations/jellyfin/">Jellyfin</a></p>
