@@ -53,6 +53,9 @@ Clyde is a full media automation suite. Here's everything it can do.
 - ## :material-robot-outline:{ .lg .middle } [AI Assistant (MCP)](ai-assistant-mcp.md)
   Let Claude or another AI assistant read your settings and logs to explain and troubleshoot. Read-only.
 
+- ## :material-music:{ .lg .middle } [Music](music.md)
+  Albums and songs in Plexamp or Jellyfin: Discover, Spotify imports, SeerrNG requests, optional Soulseek and qBittorrent downloads.
+
 - ## :material-chart-line:{ .lg .middle } [Performance](performance.md)
   Real-time CPU and memory monitoring dashboard.
 
